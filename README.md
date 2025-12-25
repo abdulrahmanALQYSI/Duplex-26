@@ -2,6 +2,8 @@
 
 A double-layer encryption cipher combining Caesar and Vigenère ciphers for educational purposes.
 
+**Live Demo:** [https://duplex-26.vercel.app](https://duplex-26.vercel.app)
+
 ## About
 
 Duplex26 is a web application that demonstrates cryptographic concepts by combining two classical ciphers:
@@ -66,6 +68,19 @@ Create a `.env.local` file with:
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
+
+## Keeping Supabase Active
+
+Supabase pauses free-tier projects after 7 days of inactivity. This project includes a GitHub Actions workflow that automatically pings the database every 5 days to prevent pausing.
+
+### Setup GitHub Secrets
+
+After pushing to GitHub, add these secrets in your repository settings (Settings > Secrets and variables > Actions):
+
+1. `SUPABASE_URL` - Your Supabase project URL
+2. `SUPABASE_ANON_KEY` - Your Supabase anon/public key
+
+The workflow will run automatically on schedule, or you can trigger it manually from the Actions tab.
 
 ## Authors
 
