@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Duplex26
+
+A double-layer encryption cipher combining Caesar and Vigenère ciphers for educational purposes.
+
+## About
+
+Duplex26 is a web application that demonstrates cryptographic concepts by combining two classical ciphers:
+
+- **Caesar Cipher**: Shifts each letter by a fixed amount (0-25)
+- **Vigenère Cipher**: Uses a keyword to shift each letter differently
+
+The encryption formula: `Ciphertext = Vigenère(Caesar(Plaintext, shift), key)`
+
+The decryption formula: `Plaintext = Caesar⁻¹(Vigenère⁻¹(Ciphertext, key), shift)`
+
+## Features
+
+- Encrypt and decrypt messages using the Duplex26 cipher
+- User authentication with Supabase
+- Save encryption/decryption history (authenticated users)
+- Save favorite ciphertexts (authenticated users)
+- Guest access for quick encryption/decryption
+- Responsive design with dark theme
+
+## Tech Stack
+
+- Next.js 15 (App Router)
+- TypeScript
+- Tailwind CSS
+- shadcn/ui components
+- Supabase (Authentication & Database)
+- C++ compiled to WebAssembly
+
+## Why WebAssembly?
+
+The core cipher algorithm is implemented in C++ and compiled to WebAssembly (WASM) using Emscripten. This architectural decision was made for several reasons:
+
+1. **Performance**: C++ provides near-native execution speed for cryptographic operations, which is significantly faster than pure JavaScript implementations
+2. **Educational Value**: Demonstrates how to integrate low-level languages with modern web applications
+3. **Portability**: WebAssembly runs in all modern browsers without plugins, making the cipher accessible everywhere
+4. **Code Reusability**: The same C++ implementation can be used in native applications or other platforms
+
+The TypeScript fallback implementation (`src/lib/cipher/duplex26.ts`) ensures the application works even if WASM fails to load.
 
 ## Getting Started
 
-First, run the development server:
+First, install dependencies:
+
+```bash
+npm install
+```
+
+Then, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env.local` file with:
 
-## Learn More
+```
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Authors
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Mira Nizar Mohammad Saleh**
+- **Abdulrahman Hisham Alqaysi** - [GitHub](https://github.com/abdulrahmanALQYSI)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is for educational purposes.

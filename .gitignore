@@ -39,3 +39,24 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+# local mcp config
+.mcp.json
+
+# AI/IDE assistant files
+CLAUDE.md
+.claude/
+.cursor/
+.copilot/
+.aider*
+.continue/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Local development notes
+notes.md
+TODO.md
+*.local.md
